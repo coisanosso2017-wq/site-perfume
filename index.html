@@ -486,11 +486,36 @@ button{font:inherit}
 }
 
 /* ---------- carregar mais (só mobile) ---------- */
-.loadmore-wrap{display:none;justify-content:center;padding:16px 0 4px}
-.loadmore{
-  width:100%;max-width:340px;padding:15px 18px;font-size:.62rem;letter-spacing:.16em;
-  border-radius:14px;
+.loadmore-wrap{display:none;flex-direction:column;align-items:center;gap:10px;padding:22px 0 8px}
+.loadmore-label{
+  font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.22em;
+  color:var(--txt3);text-align:center;
 }
+.loadmore-label b{color:var(--gold);font-weight:600}
+.loadmore{
+  width:100%;max-width:100%;padding:17px 18px;font-size:.66rem;letter-spacing:.2em;
+  border-radius:16px;font-weight:700;
+  background:linear-gradient(135deg,var(--gold3),var(--gold) 55%,var(--gold2));
+  color:#0e0a02;border-color:rgba(232,200,106,.55);
+  box-shadow:0 12px 34px rgba(232,200,106,.34);
+  position:relative;overflow:hidden;
+  animation:lmPulse 2.6s ease-in-out infinite;
+}
+.loadmore::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(120deg,transparent 25%,rgba(255,255,255,.55) 50%,transparent 75%);
+  transform:translateX(-120%);
+}
+.loadmore:hover::after,.loadmore:focus-visible::after{animation:lmShine .9s ease}
+.loadmore:hover{transform:translateY(-2px);box-shadow:0 18px 46px rgba(232,200,106,.5)}
+.loadmore:active{transform:scale(.98)}
+.loadmore .lm-arrow{display:inline-block;animation:lmBounce 1.6s ease-in-out infinite}
+@keyframes lmPulse{
+  0%,100%{box-shadow:0 12px 30px rgba(232,200,106,.28)}
+  50%{box-shadow:0 14px 46px rgba(232,200,106,.52)}
+}
+@keyframes lmShine{to{transform:translateX(120%)}}
+@keyframes lmBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(4px)}}
 
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
@@ -733,6 +758,8 @@ button{font:inherit}
   }
   .hero-visual img{min-height:0;object-position:50% 0%}
   .stats{display:none}
+  .section-stats{display:none}
+  #catalogo{padding-top:26px}
   .marquee{display:none}
   .trust-inner{grid-template-columns:repeat(2,1fr)}
   .trust-item:nth-child(n+3){display:none}
@@ -885,7 +912,7 @@ button{font:inherit}
 </div>
 
 <!-- STATS -->
-<section class="section" style="padding-top:28px">
+<section class="section section-stats" style="padding-top:28px">
   <div class="stats reveal show">
     <div class="stat"><b id="totalStat">47+</b><span>FRAGRÂNCIAS</span></div>
     <div class="stat"><b>100%</b><span>ORIGINAIS</span></div>
@@ -922,7 +949,8 @@ button{font:inherit}
 
   <main class="grid" id="grid"></main>
   <div class="loadmore-wrap" id="loadMoreWrap">
-    <button type="button" class="btn btn-ghost loadmore" id="loadMore">CARREGAR MAIS ELIXIRES ↓</button>
+    <span class="loadmore-label" id="loadMoreLabel"></span>
+    <button type="button" class="btn btn-gold loadmore" id="loadMore">CARREGAR MAIS ELIXIRES <span class="lm-arrow">↓</span></button>
   </div>
 </section>
 
@@ -1183,7 +1211,7 @@ const grid=$('#grid'), countEl=$('#count'), searchEl=$('#search'), modal=$('#mod
 const mqMobile = matchMedia('(max-width:760px)');
 const PAGE = 8;
 let limite = mqMobile.matches ? PAGE : 9999;
-const loadMoreBtn = $('#loadMore'), loadMoreWrap = $('#loadMoreWrap');
+const loadMoreBtn = $('#loadMore'), loadMoreWrap = $('#loadMoreWrap'), loadMoreLabel = $('#loadMoreLabel');
 
 function cardHTML(p){
   return `
@@ -1231,7 +1259,8 @@ function render(){
   const rest = list.length - shown.length;
   loadMoreWrap.style.display = (mqMobile.matches && rest > 0) ? 'flex' : 'none';
   if(rest > 0){
-    loadMoreBtn.textContent = `CARREGAR MAIS · ${Math.min(PAGE, rest)} DE ${rest} RESTANTES ↓`;
+    loadMoreLabel.innerHTML = `VOCÊ VIU <b>${shown.length}</b> DE <b>${list.length}</b> ELIXIRES · FALTAM <b>${rest}</b>`;
+    loadMoreBtn.innerHTML = `CARREGAR MAIS ELIXIRES <span class="lm-arrow">↓</span>`;
   }
 }
 
