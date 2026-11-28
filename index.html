@@ -1,23 +1,22 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-<head>
+<html lang="pt-BR"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="description" content="ZION ELIXIR — Jimmy Rogers de perfumes árabes originais. Curadoria premium de fragrâncias Lattafa, Armaf, Afnan e mais. Consulta exclusiva via WhatsApp.">
 <meta name="theme-color" content="#08090f">
 <meta name="color-scheme" content="dark">
-<meta property="og:title" content="ZION ELIXIR — jimmycoll Perfumes Árabes">
-<meta property="og:description" content="Elixir do deserto. Curadoria premium de fragrâncias árabes originais — sob consulta exclusiva.">
+<meta property="og:title" content="ZION ELIXIR — jimmy de Perfumes Árabes">
+<meta property="og:description" content="Elixires do deserto. Curadoria premium de fragrâncias árabes originais — sob consulta exclusiva.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://i.postimg.cc/gjS1r1dH/High-end-Perfume-Women-100ML-Perfumes-Fragrance-Spray-Flirting-Pheromone-Long-Lasting-Romance.jpg">
 <title>ZION ELIXIR — jimmy de Perfumes Árabes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&amp;family=Inter:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&amp;display=swap" rel="stylesheet">
 <style>
 /* ================================================================
-   ZION ELIXIR —  JIMMY.COOL EDITION  
-   Editorial · Luxo silencioso. Glamour e luxo
+   ZION ELIXIR — MAISON EDITION  v3
+   Editorial · Luxo silencioso · Cyber-precisão
    ================================================================ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -486,6 +485,13 @@ button{font:inherit}
   font-family:'JetBrains Mono',monospace;letter-spacing:.18em;color:var(--txt3);
 }
 
+/* ---------- carregar mais (só mobile) ---------- */
+.loadmore-wrap{display:none;justify-content:center;padding:16px 0 4px}
+.loadmore{
+  width:100%;max-width:340px;padding:15px 18px;font-size:.62rem;letter-spacing:.16em;
+  border-radius:14px;
+}
+
 /* ---------- reveal ---------- */
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
 .reveal.show{opacity:1;transform:none}
@@ -697,18 +703,16 @@ button{font:inherit}
   .trust-item{padding:14px 12px}
   .section{padding-left:14px;padding-right:14px}
   .toolbar{
-    flex-wrap:nowrap;padding:8px;border-radius:16px;gap:8px;
+    flex-wrap:wrap;padding:10px;border-radius:16px;gap:8px;
     overflow:visible;position:relative;
   }
-  .search-wrap{min-width:0;flex:1 1 auto}
+  .search-wrap{min-width:0;flex:1 1 100%}
   #search{padding:12px 12px 12px 34px;font-size:.92rem}
   .filters{
-    flex:0 0 auto;gap:7px;flex-wrap:nowrap;overflow-x:auto;max-width:46vw;
-    padding:2px 2px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;
-    mask-image:linear-gradient(90deg,#000 82%,transparent);
+    flex:1 1 100%;max-width:none;gap:6px;flex-wrap:wrap;overflow:visible;
+    padding:2px 0 0;margin:0;mask-image:none;
   }
-  .filters::-webkit-scrollbar{display:none}
-  .fbtn{flex:0 0 auto;padding:10px 12px;font-size:.58rem}
+  .fbtn{flex:0 0 auto;padding:9px 11px;font-size:.56rem}
   .grid{gap:14px}
   .grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
   .card-media{height:auto;aspect-ratio:4/5}
@@ -718,6 +722,23 @@ button{font:inherit}
   .steps{grid-template-columns:1fr}
   .footer-grid{grid-template-columns:1fr;gap:20px}
   .footer-bottom{flex-direction:column;align-items:flex-start}
+
+  /* --- mobile enxuto: esconde blocos redundantes --- */
+  .hero-main{
+    position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0,0,0,0);white-space:nowrap;border:0;
+  }
+  .hero-visual{
+    display:flex;min-height:0;height:auto;aspect-ratio:4/3;border-radius:22px;
+  }
+  .hero-visual img{min-height:0;object-position:50% 0%}
+  .stats{display:none}
+  .marquee{display:none}
+  .trust-inner{grid-template-columns:repeat(2,1fr)}
+  .trust-item:nth-child(n+3){display:none}
+  .steps{display:none}
+  .footer-col--nav,.footer-col--news{display:none}
+  .loadmore-wrap{display:flex}
   .modal{padding:0;align-items:stretch}
   .modal-box{
     grid-template-columns:1fr;width:100%;border-radius:0;border-left:0;border-right:0;
@@ -761,12 +782,12 @@ button{font:inherit}
 </head>
 <body>
 
-<div id="progress" aria-hidden="true"></div>
+<div id="progress" aria-hidden="true" style="width: 0%;"></div>
 
 <!-- PRELOADER -->
 <div class="preloader" id="preloader" aria-hidden="true">
   <div class="pre-mark">ZION ELIXIR</div>
-  <div class="pre-sub">JIMMYCOOL· ARABIAN FRAGRANCES</div>
+  <div class="pre-sub">MAISON · ARABIAN FRAGRANCES</div>
   <div class="pre-bar"><i></i></div>
 </div>
 
@@ -781,7 +802,7 @@ button{font:inherit}
   <nav class="nav" aria-label="Navegação principal">
     <a class="brand" href="#top" aria-label="ZION ELIXIR — início">
       <span class="brand-mark">Z</span>
-      <span class="brand-text"><strong>ZION ELIXIR</strong><span>JIMMYCOOL · ARABIAN</span></span>
+      <span class="brand-text"><strong>ZION ELIXIR</strong><span>MAISON · ARABIAN</span></span>
     </a>
     <ul class="nav-links" id="navLinks">
       <li><a href="#catalogo">CATÁLOGO</a></li>
@@ -789,7 +810,7 @@ button{font:inherit}
       <li><a href="#contato">CONTATO</a></li>
     </ul>
     <div class="nav-actions">
-      <a class="btn btn-gold hide-m" id="navWa" href="#" target="_blank" rel="noopener">◆ CONSULTAR PREÇO</a>
+      <a class="btn btn-gold hide-m" id="navWa" href="https://wa.me/5547988974647?text=Ol%C3%A1!%20Vim%20pelo%20site%20ZION%20ELIXIR%20e%20gostaria%20de%20uma%20consulta%20de%20pre%C3%A7o." target="_blank" rel="noopener">◆ CONSULTAR PREÇO</a>
       <button type="button" class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i><i></i></button>
     </div>
   </nav>
@@ -803,7 +824,7 @@ button{font:inherit}
     <a class="nav-m" href="#catalogo">Catálogo</a>
     <a class="nav-m" href="#experiencia">Experiência</a>
     <a class="nav-m" href="#contato">Contato</a>
-    <a class="btn btn-gold" id="drawerWa" href="#" target="_blank" rel="noopener" style="margin-top:8px">◆ WHATSAPP</a>
+    <a class="btn btn-gold" id="drawerWa" href="https://wa.me/5547988974647?text=Ol%C3%A1!%20Vim%20pelo%20site%20ZION%20ELIXIR%20e%20gostaria%20de%20uma%20consulta%20de%20pre%C3%A7o." target="_blank" rel="noopener" style="margin-top:8px">◆ WHATSAPP</a>
     <p style="color:var(--txt2);font-size:.88rem;line-height:1.6;margin-top:6px">Atendimento consultivo e discreto. Originais 100% · Entrega nacional · Preço sob consulta.</p>
   </div>
 </div>
@@ -811,17 +832,17 @@ button{font:inherit}
 <!-- HERO -->
 <section class="hero" id="top">
   <div class="hero-grid">
-    <div class="hero-main reveal">
+    <div class="hero-main reveal show">
       <div class="eyebrow"><i></i> CURADORIA PREMIUM · ORIGINAIS 100%</div>
       <h1>
-        Elixir do
-        <em>Encanto</em>
+        Elixires do
+        <em>deserto</em>
         <span class="line2">Luxo silencioso · Presença absoluta</span>
       </h1>
-      <p class="hero-copy">Um Jimmycool de fragrâncias árabes raras — Lattafa, Armaf, Afnan e casas lendárias. Seleção editorial, entrega nacional e atendimento consultivo via WhatsApp. Valores sob consulta.</p>
+      <p class="hero-copy">Uma maison de fragrâncias árabes raras — Lattafa, Armaf, Afnan e casas lendárias. Seleção editorial, entrega nacional e atendimento consultivo via WhatsApp. Valores sob consulta.</p>
       <div class="hero-actions">
         <a href="#catalogo" class="btn btn-gold">EXPLORAR CATÁLOGO →</a>
-        <a href="#" class="btn btn-ghost" id="heroWa" target="_blank" rel="noopener">FALAR NO WHATSAPP</a>
+        <a href="https://wa.me/5547988974647?text=Ol%C3%A1!%20Vim%20pelo%20site%20ZION%20ELIXIR%20e%20gostaria%20de%20uma%20consulta%20de%20pre%C3%A7o." class="btn btn-ghost" id="heroWa" target="_blank" rel="noopener">FALAR NO WHATSAPP</a>
       </div>
       <div class="hero-meta">
         <span class="meta-chip"><b id="totalChip">47</b> ELIXIRES</span>
@@ -831,8 +852,8 @@ button{font:inherit}
       </div>
     </div>
 
-    <div class="hero-visual reveal" style="transition-delay:.08s" aria-hidden="true">
-      <span class="visual-badge">◆ EDIÇÃO JIMMYCOOL</span>
+    <div class="hero-visual reveal show" style="transition-delay:.08s" aria-hidden="true">
+      <span class="visual-badge">◆ EDIÇÃO MAISON</span>
       <img src="https://i.postimg.cc/gjS1r1dH/High-end-Perfume-Women-100ML-Perfumes-Fragrance-Spray-Flirting-Pheromone-Long-Lasting-Romance.jpg" alt="" loading="eager" decoding="async">
       <div class="visual-caption">
         <div>
@@ -847,7 +868,7 @@ button{font:inherit}
 
 <!-- TRUST -->
 <section class="trust">
-  <div class="trust-inner reveal">
+  <div class="trust-inner reveal show">
     <div class="trust-item"><i>◈</i><div><b>Originais 100%</b><span>Lacrados e certificados</span></div></div>
     <div class="trust-item"><i>✧</i><div><b>Entrega nacional</b><span>Embalagem discreta</span></div></div>
     <div class="trust-item"><i>◎</i><div><b>Resposta em 24h</b><span>Atendimento consultivo</span></div></div>
@@ -865,7 +886,7 @@ button{font:inherit}
 
 <!-- STATS -->
 <section class="section" style="padding-top:28px">
-  <div class="stats reveal">
+  <div class="stats reveal show">
     <div class="stat"><b id="totalStat">47+</b><span>FRAGRÂNCIAS</span></div>
     <div class="stat"><b>100%</b><span>ORIGINAIS</span></div>
     <div class="stat"><b>24H</b><span>RESPOSTA RÁPIDA</span></div>
@@ -875,7 +896,7 @@ button{font:inherit}
 
 <!-- CATÁLOGO -->
 <section class="section" id="catalogo">
-  <div class="section-head reveal">
+  <div class="section-head reveal show">
     <div>
       <div class="kicker2">01 — COLEÇÃO</div>
       <h2>Catálogo <em>premium</em></h2>
@@ -883,7 +904,7 @@ button{font:inherit}
     <p class="desc">Toque em qualquer elixir para ver detalhes, notas e consultar valor exclusivo no WhatsApp.</p>
   </div>
 
-  <div class="toolbar reveal">
+  <div class="toolbar reveal show">
     <label class="sr-only" for="search">Buscar perfume</label>
     <div class="search-wrap">
       <i>⌕</i>
@@ -897,9 +918,12 @@ button{font:inherit}
       <button type="button" class="fbtn" data-f="noturno">NOTURNO</button>
     </div>
   </div>
-  <div class="count" id="count" aria-live="polite"></div>
+  <div class="count" id="count" aria-live="polite"><b>47</b> elixires na seleção · <span style="color:var(--txt2)">47 no total</span></div>
 
   <main class="grid" id="grid"></main>
+  <div class="loadmore-wrap" id="loadMoreWrap">
+    <button type="button" class="btn btn-ghost loadmore" id="loadMore">CARREGAR MAIS ELIXIRES ↓</button>
+  </div>
 </section>
 
 <!-- EXPERIÊNCIA -->
@@ -936,7 +960,7 @@ button{font:inherit}
   <div class="band reveal">
     <h3>Preços <em>sob consulta</em></h3>
     <p>Condições especiais para clientes premium, kits e compras em quantidade. Fale agora com a Zion Elixir.</p>
-    <a class="btn btn-gold" id="bandWa" href="#" target="_blank" rel="noopener">◆ SOLICITAR ORÇAMENTO</a>
+    <a class="btn btn-gold" id="bandWa" href="https://wa.me/5547988974647?text=Ol%C3%A1!%20Vim%20pelo%20site%20ZION%20ELIXIR%20e%20gostaria%20de%20uma%20consulta%20de%20pre%C3%A7o." target="_blank" rel="noopener">◆ SOLICITAR ORÇAMENTO</a>
   </div>
 </section>
 
@@ -948,9 +972,9 @@ button{font:inherit}
         <span class="brand-mark">Z</span>
         <strong style="font-family:'Playfair Display',serif;letter-spacing:.14em">ZION ELIXIR</strong>
       </div>
-      <p> Jimmycool fragrâncias árabes premium. Curadoria editorial, atendimento consultivo e entrega nacional. Preços sob consulta.</p>
+      <p>Maison de fragrâncias árabes premium. Curadoria editorial, atendimento consultivo e entrega nacional. Preços sob consulta.</p>
     </div>
-    <div class="footer-col">
+    <div class="footer-col footer-col--nav">
       <h5>NAVEGAÇÃO</h5>
       <ul>
         <li><a href="#top">Início</a></li>
@@ -961,27 +985,27 @@ button{font:inherit}
     <div class="footer-col">
       <h5>CONTATO</h5>
       <ul>
-        <li><a href="#" id="footWa" target="_blank" rel="noopener">WhatsApp — sob consulta</a></li>
+        <li><a href="https://wa.me/5547988974647?text=Ol%C3%A1!%20Vim%20pelo%20site%20ZION%20ELIXIR%20e%20gostaria%20de%20uma%20consulta%20de%20pre%C3%A7o." id="footWa" target="_blank" rel="noopener">WhatsApp — sob consulta</a></li>
         <li><a href="https://instagram.com/" target="_blank" rel="noopener">@ZIONELIXIR</a></li>
         <li><a href="mailto:contato@zionelixir.com">contato@zionelixir.com</a></li>
       </ul>
     </div>
-    <div class="footer-col">
+    <div class="footer-col footer-col--news">
       <h5>NOVIDADES</h5>
       <p style="color:var(--txt2);font-size:.88rem;line-height:1.6">Receba lançamentos e condições exclusivas no WhatsApp.</p>
     </div>
   </div>
   <div class="footer-bottom">
     <span>© 2026 ZION ELIXIR · TODOS OS DIREITOS RESERVADOS · PREÇOS SOB CONSULTA</span>
-    <span>JIMMYCOOL EDITION v3</span>
+    <span>MAISON EDITION v3</span>
   </div>
 </footer>
 
 <!-- WHATSAPP FLUTUANTE -->
 <div class="wa-float">
   <span class="wa-label">Fale com a Zion</span>
-  <a class="wa-btn" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
-    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.7 6L4 29l8.2-1.7c1.7.9 3.6 1.4 5.5 1.4h.1c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.9c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-4.9 1 1-4.7-.3-.4c-1-1.6-1.5-3.4-1.5-5.3 0-5.4 4.4-9.8 9.9-9.8s9.9 4.4 9.9 9.8-4.4 9.9-9.8 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"/></svg>
+  <a class="wa-btn" id="waFloat" href="https://wa.me/5547988974647?text=Ol%C3%A1!%20Vim%20pelo%20site%20ZION%20ELIXIR%20e%20gostaria%20de%20uma%20consulta%20de%20pre%C3%A7o." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+    <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.2 1.7 6L4 29l8.2-1.7c1.7.9 3.6 1.4 5.5 1.4h.1c6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.9c-1.7 0-3.4-.5-4.9-1.3l-.4-.2-4.9 1 1-4.7-.3-.4c-1-1.6-1.5-3.4-1.5-5.3 0-5.4 4.4-9.8 9.9-9.8s9.9 4.4 9.9 9.8-4.4 9.9-9.8 9.9zm5.4-7.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5-.1-.1-.7-1.7-1-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.3-.7.3-1.3.2-1.4-.1-.2-.3-.2-.6-.4z"></path></svg>
   </a>
 </div>
 
@@ -991,19 +1015,19 @@ button{font:inherit}
 <div class="modal" id="modal" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Detalhes do perfume">
   <div class="modal-box">
     <button type="button" class="modal-close" id="modalClose" aria-label="Fechar">✕</button>
-    <div class="modal-media" id="mImg" role="button" tabindex="0" aria-label="Ampliar foto do perfume"></div>
+    <div class="modal-media" id="mImg" role="button" tabindex="0" aria-label="Ampliar foto do perfume"><img src="https://i.postimg.cc/zfPLyk29/IMG-1.jpg" alt="Lattafa Aleef" onerror="this.style.display='none'"></div>
     <div class="modal-body">
-      <div id="mBrand" style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.22em"></div>
-      <h3 id="mName"></h3>
-      <div id="mTags" style="display:flex;gap:6px;flex-wrap:wrap"></div>
-      <p id="mNotes" style="color:var(--txt2);font-size:.94rem;line-height:1.6"></p>
+      <div id="mBrand" style="font-family: &quot;JetBrains Mono&quot;, monospace; font-size: 0.58rem; letter-spacing: 0.22em; color: var(--gold);">Lattafa</div>
+      <h3 id="mName">Aleef</h3>
+      <div id="mTags" style="display:flex;gap:6px;flex-wrap:wrap"><span class="tag">FRESCO</span></div>
+      <p id="mNotes" style="color:var(--txt2);font-size:.94rem;line-height:1.6">Floral fresco com frutas suaves — elegância discreta para o dia a dia.</p>
       <div class="m-specs">
         <div><span>VALOR</span><b style="color:var(--gold)">SOB CONSULTA</b></div>
         <div><span>ORIGEM</span><b>PERFUMARIA ÁRABE</b></div>
         <div><span>DISPONIBILIDADE</span><b>IMEDIATA</b></div>
         <div><span>GARANTIA</span><b>100% ORIGINAL</b></div>
       </div>
-      <a class="btn btn-gold" id="mWa" href="#" target="_blank" rel="noopener" style="width:100%">◆ CONSULTAR ESTE ELIXIR</a>
+      <a class="btn btn-gold" id="mWa" href="https://wa.me/5547988974647?text=Ol%C3%A1!%20Vim%20pelo%20site%20ZION%20ELIXIR%20e%20gostaria%20de%20consultar%20o%20pre%C3%A7o%20do%20perfume%20%22Aleef%22.%0A%0AFoto%20do%20perfume%3A%20https%3A%2F%2Fi.postimg.cc%2FzfPLyk29%2FIMG-1.jpg" target="_blank" rel="noopener" style="width:100%">◆ CONSULTAR ESTE ELIXIR</a>
     </div>
   </div>
 </div>
@@ -1016,14 +1040,14 @@ button{font:inherit}
   <div class="lb-scroll" id="lbScroll">
     <img id="lbImg" alt="">
   </div>
-  <span class="lb-hint" id="lbHint">DUPLO TOQUE PARA AMPLIAR · TOQUE FORA PARA FECHAR</span>
+  <span class="lb-hint" id="lbHint">DUPLO TOQUE OU PINÇA PARA AMPLIAR · TOQUE FORA PARA FECHAR</span>
 </div>
 
 <script>
 /* =================================================================
    ZION ELIXIR — DADOS EDITÁVEIS
    ================================================================= */
-const WHATSAPP = "5547988997312";
+const WHATSAPP = "5547988974647";
 const MSG_PADRAO = "Olá! Vim pelo site ZION ELIXIR e gostaria de uma consulta de preço.";
 
 const perfumes = [
@@ -1156,6 +1180,10 @@ function toast(title, msg){
 // catalog state
 let filtro='todos', busca='';
 const grid=$('#grid'), countEl=$('#count'), searchEl=$('#search'), modal=$('#modal');
+const mqMobile = matchMedia('(max-width:760px)');
+const PAGE = 8;
+let limite = mqMobile.matches ? PAGE : 9999;
+const loadMoreBtn = $('#loadMore'), loadMoreWrap = $('#loadMoreWrap');
 
 function cardHTML(p){
   return `
@@ -1194,11 +1222,31 @@ function render(){
     const okB = !q || (p.nome+' '+p.marca+' '+p.notas+' '+p.tags.join(' ')).toLowerCase().includes(q);
     return okF && okB;
   });
-  grid.innerHTML = list.length ? list.map(cardHTML).join('')
+  const shown = mqMobile.matches ? list.slice(0, limite) : list;
+  grid.innerHTML = shown.length ? shown.map(cardHTML).join('')
     : `<div class="empty">NENHUM ELIXIR ENCONTRADO · TENTE OUTRO FILTRO OU BUSCA</div>`;
   countEl.innerHTML = list.length ? `<b>${list.length}</b> elixir${list.length===1?'':'es'} na seleção · <span style="color:var(--txt2)">${perfumes.length} no total</span>` : `Nenhum resultado`;
   grid.querySelectorAll('.card').forEach(c=>io.observe(c));
+
+  const rest = list.length - shown.length;
+  loadMoreWrap.style.display = (mqMobile.matches && rest > 0) ? 'flex' : 'none';
+  if(rest > 0){
+    loadMoreBtn.textContent = `CARREGAR MAIS · ${Math.min(PAGE, rest)} DE ${rest} RESTANTES ↓`;
+  }
 }
+
+loadMoreBtn.addEventListener('click', ()=>{
+  limite += PAGE;
+  render();
+  const cards = grid.querySelectorAll('.card');
+  const first = cards[Math.max(0, cards.length - PAGE - 1)];
+  if(first) first.scrollIntoView({behavior:'smooth', block:'start'});
+});
+
+mqMobile.addEventListener('change', e=>{
+  limite = e.matches ? PAGE : 9999;
+  render();
+});
 
 $$('.fbtn').forEach(btn=>{
   btn.addEventListener('click', ()=>{
@@ -1391,5 +1439,6 @@ if(matchMedia('(prefers-reduced-motion: reduce)').matches){
 addEventListener('load', ()=> setTimeout(()=>$('#preloader').classList.add('out'), 700));
 setTimeout(()=> $('#preloader').classList.add('out'), 3200);
 </script>
-</body>
-</html>
+
+
+</body></html>
