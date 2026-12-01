@@ -1250,7 +1250,7 @@ function render(){
     const okB = !q || (p.nome+' '+p.marca+' '+p.notas+' '+p.tags.join(' ')).toLowerCase().includes(q);
     return okF && okB;
   });
-  const shown = mqMobile.matches ? list.slice(0, limite) : list;
+  const shown = list;
   grid.innerHTML = shown.length ? shown.map(cardHTML).join('')
     : `<div class="empty">NENHUM ELIXIR ENCONTRADO · TENTE OUTRO FILTRO OU BUSCA</div>`;
   countEl.innerHTML = list.length ? `<b>${list.length}</b> elixir${list.length===1?'':'es'} na seleção · <span style="color:var(--txt2)">${perfumes.length} no total</span>` : `Nenhum resultado`;
